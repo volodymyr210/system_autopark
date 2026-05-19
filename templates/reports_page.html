@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel">
+    <div class="section-title">
+      <h2>Фільтри та експорт</h2>
+      <div class="action-group">
+        <button id="reports-refresh" class="button ghost" type="button">Оновити</button>
+        <button id="export-pdf" type="button">Експорт у PDF</button>
+        <button id="export-excel" class="button ghost" type="button">Експорт у Excel</button>
+      </div>
+    </div>
+    <div class="reports-toolbar">
+      <label class="field">
+        <span>Період</span>
+        <select id="reports-period">
+          <option value="day">За день</option>
+          <option value="week" selected>За тиждень</option>
+          <option value="month">За місяць</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Набір даних для експорту</span>
+        <select id="export-report">
+          <option value="vehicles">Транспорт</option>
+          <option value="trips">Маршрути</option>
+          <option value="drivers">Водії</option>
+          <option value="fuel">Паливо</option>
+          <option value="maintenance">Техобслуговування</option>
+          <option value="gps">GPS-лог</option>
+        </select>
+      </label>
+      <div class="report-note">
+        <strong id="reports-period-label">Період: тиждень</strong>
+        <span id="reports-generated-at">Оновлення: —</span>
+      </div>
+      <div class="report-note">
+        <strong>Експорт</strong>
+        <span>PDF для документів, Excel для таблиць та подальшого аналізу.</span>
+      </div>
+    </div>
+    <p id="reports-alert" class="page-alert"></p>
+  </section>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2>Зведення за період</h2>
+    </div>
+    <div id="reports-summary" class="metrics-grid report-metrics"></div>
+  </section>
+
+  <section class="chart-grid">
+    <section class="panel chart-card">
+      <div class="section-title">
+        <h2>Графік пробігу</h2>
+      </div>
+      <canvas id="mileage-chart"></canvas>
+    </section>
+
+    <section class="panel chart-card">
+      <div class="section-title">
+        <h2>Графік максимальної швидкості</h2>
+      </div>
+      <canvas id="speed-chart"></canvas>
+    </section>
+
+    <section class="panel chart-card">
+      <div class="section-title">
+        <h2>Рейтинг водіїв</h2>
+      </div>
+      <canvas id="drivers-chart"></canvas>
+    </section>
+  </section>
+
+  <section class="stacked-sections">
+    <section class="panel report-section">
+      <div class="section-title">
+        <h2>1. Звіт по транспортних засобах</h2>
+        <span id="vehicles-report-count" class="status-pill">0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="vehicles-report-table"></table>
+      </div>
+    </section>
+
+    <section class="panel report-section">
+      <div class="section-title">
+        <h2>2. Звіт по поїздках</h2>
+        <span id="trips-report-count" class="status-pill">0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="trips-report-table"></table>
+      </div>
+    </section>
+
+    <section class="panel report-section">
+      <div class="section-title">
+        <h2>3. Звіт по водіях</h2>
+        <span id="drivers-report-count" class="status-pill">0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="drivers-report-table"></table>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <section class="panel report-section">
+        <div class="section-title">
+          <h2>4. Звіт по паливу</h2>
+          <span id="fuel-report-count" class="status-pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="fuel-report-table"></table>
+        </div>
+      </section>
+
+      <section class="panel report-section">
+        <div class="section-title">
+          <h2>5. Звіт по техобслуговуванню</h2>
+          <span id="maintenance-report-count" class="status-pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="maintenance-report-table"></table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel report-section">
+      <div class="section-title">
+        <h2>6. GPS-лог переміщень</h2>
+        <span id="gps-report-count" class="status-pill">0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="gps-report-table"></table>
+      </div>
+    </section>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="{{ url_for('static', filename='js/reports_page.js', v='20260424-1') }}"></script>
+{% endblock %}

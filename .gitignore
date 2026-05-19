@@ -1,0 +1,10 @@
+.env
+logs/
+server.*.log
+.tmp/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.vscode/

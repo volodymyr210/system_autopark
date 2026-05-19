@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="auth-wrap">
+    <div class="panel auth-card">
+      <p class="eyebrow">Авторизація</p>
+      <h3>Вхід до системи</h3>
+      <p class="muted">Введіть ваш логін та пароль</p>
+
+      <form id="login-form" class="stacked-form">
+        <input name="username" placeholder="Логін або email" required />
+        <input name="password" type="password" placeholder="Пароль" required />
+        <button type="submit">Увійти</button>
+      </form>
+
+      <div class="auth-hint">
+        <strong>Тестові облікові записи</strong>
+        <span>`admin / admin123`</span>
+        <span>dispatcher / dispatcher123</span>
+        <span>driver1 / driver123</span>
+      </div>
+      <p id="page-alert" class="page-alert"></p>
+    </div>
+  </section>
+{% endblock %}
+

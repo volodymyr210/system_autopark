@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }} | Fleet Control Hub</title>
+    <link
+      href="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20260514-11') }}" />
+  </head>
+  <body data-page="{{ page_key }}" data-entity="{{ entity_key or '' }}" data-auth-page="{{ 1 if auth_page else 0 }}">
+    <div class="layout {% if auth_page %}layout-auth{% endif %}">
+      {% if not auth_page %}
+        <aside class="sidebar">
+          <div class="brand">
+            <p class="eyebrow">Комплексна система</p>
+            <h1>Fleet Control Hub</h1>
+            <p class="muted">Моніторинг транспорту, маршрути, водії, ТО та оперативна аналітика.</p>
+          </div>
+
+          <nav class="nav-menu">
+            {% if page_key == 'driver' %}
+              <a class="nav-link active" href="{{ url_for('driver_dashboard') }}">Мій кабінет</a>
+              <a class="nav-link" href="#driver-map-panel">Маршрут на карті</a>
+              <a class="nav-link" href="#driver-routes-panel">Мої маршрути</a>
+            {% else %}
+              <a class="nav-link {% if page_key == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Панель</a>
+              <a class="nav-link {% if entity_key == 'routes' %}active{% endif %}" href="{{ url_for('routes_page') }}">Маршрути</a>
+              <a class="nav-link {% if entity_key == 'vehicles' %}active{% endif %}" href="{{ url_for('vehicles_page') }}">Транспорт</a>
+              <a class="nav-link {% if entity_key == 'drivers' %}active{% endif %}" href="{{ url_for('drivers_page') }}">Водії</a>
+              <a class="nav-link {% if entity_key == 'maintenance' %}active{% endif %}" href="{{ url_for('maintenance_page') }}">Техобслуговування</a>
+              <a class="nav-link {% if entity_key == 'charging-stations' %}active{% endif %}" href="{{ url_for('charging_page') }}">Зарядні станції</a>
+              <a class="nav-link {% if page_key == 'reports' %}active{% endif %}" href="{{ url_for('reports_page') }}">Звітність</a>
+              <a class="nav-link admin-only-link {% if entity_key == 'users' %}active{% endif %}" href="{{ url_for('users_page') }}">Користувачі</a>
+            {% endif %}
+          </nav>
+        </aside>
+      {% endif %}
+
+      <main class="content">
+        <header class="topbar panel">
+          <div>
+            <p class="eyebrow">{{ eyebrow or 'Fleet Control Hub' }}</p>
+            <h2>{{ title }}</h2>
+            {% if subtitle %}
+              <p class="muted">{{ subtitle }}</p>
+            {% endif %}
+          </div>
+          <div class="topbar-tools">
+            {% if page_key == 'dashboard' %}
+              <div class="clock-box status-box">
+                <span>Поточний стан</span>
+                <strong id="dashboard-status">Підключення...</strong>
+              </div>
+            {% endif %}
+            <div class="clock-box">
+              <span>Поточний час</span>
+              <strong id="live-clock">--:--:--</strong>
+            </div>
+            <div class="clock-box">
+              <span>Користувач</span>
+              <strong id="current-user">Гість</strong>
+            </div>
+            {% if not auth_page %}
+              <button id="logout-btn" class="button ghost topbar-logout" type="button">Вийти</button>
+            {% endif %}
+          </div>
+        </header>
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <script>
+      window.APP_CONFIG = {
+        pageKey: "{{ page_key }}",
+        entityKey: "{{ entity_key or '' }}",
+        urls: {
+          loginPage: "{{ url_for('login_page') }}",
+          dashboard: "{{ url_for('dashboard') }}",
+          reports: "{{ url_for('reports_page') }}",
+          driverDashboard: "{{ url_for('driver_dashboard') }}"
+        }
+      };
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.3.2/dist/maplibre-gl.js"></script>
+    <script src="{{ url_for('static', filename='js/app_core.js', v='20260424-2') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard_page.js', v='20260424-2') }}"></script>
+    <script src="{{ url_for('static', filename='js/management_page.js', v='20260418-1') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth_page.js', v='20260418-1') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js', v='20260418-2') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

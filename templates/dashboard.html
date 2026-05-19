@@ -1,0 +1,121 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel dashboard-overview-panel">
+    <div class="section-title">
+      <h2>Зведення</h2>
+      <div class="action-group">
+        <span class="status-pill live">Оновлення наживо</span>
+        <button id="refresh-btn" class="button ghost" type="button">Оновити</button>
+      </div>
+    </div>
+    <div id="overview-cards" class="metrics-grid"></div>
+  </section>
+
+  <section class="map-layout">
+    <div class="panel map-panel">
+      <div class="section-title">
+        <h2>Карта руху</h2>
+        <div class="action-group">
+          <span class="muted">Детальна підкладка OpenStreetMap з дорогами</span>
+          <button id="map-fullscreen-btn" class="button ghost" type="button">На весь екран</button>
+        </div>
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <div class="info-column">
+      <section class="panel transport-panel">
+        <div class="section-title">
+          <h2>Транспорт</h2>
+          <span id="vehicle-count" class="status-pill">0</span>
+        </div>
+        <div class="panel-tools">
+          <input id="dashboard-vehicle-search" class="widget-search" type="search" placeholder="Пошук транспорту" />
+        </div>
+        <div id="vehicles-list" class="scroll-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="dashboard-widgets">
+    <section class="panel">
+      <div class="section-title">
+        <h2>Аварійні виклики</h2>
+        <span id="incident-count" class="status-pill error">0</span>
+      </div>
+      <div id="incidents-list" class="scroll-list compact"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Порушення водіїв</h2>
+      </div>
+      <div id="alerts-list" class="scroll-list compact"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Нагадування ТО</h2>
+      </div>
+      <div id="maintenance-list" class="scroll-list compact"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Дорожні обмеження</h2>
+      </div>
+      <div id="road-alerts-list" class="scroll-list compact"></div>
+    </section>
+
+  </section>
+
+  <section class="panel dashboard-routes-panel">
+    <div class="section-title">
+      <h2>Маршрути</h2>
+      <span id="route-count" class="status-pill">0</span>
+    </div>
+    <div class="panel-tools">
+      <input id="route-search" class="widget-search" type="search" placeholder="Пошук маршрутів" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table dashboard-routes-table">
+        <thead>
+          <tr>
+            <th>Назва</th>
+            <th>Номер авто</th>
+            <th>Напрямок</th>
+            <th>Погода</th>
+            <th>Ризик</th>
+            <th>Статус</th>
+            <th>Дія</th>
+          </tr>
+        </thead>
+        <tbody id="routes-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel dashboard-telemetry-panel">
+    <div class="section-title">
+      <h2>Остання телеметрія</h2>
+    </div>
+    <div class="panel-tools">
+      <input id="telemetry-search" class="telemetry-search widget-search" type="search" placeholder="Пошук за номером авто" />
+    </div>
+    <div class="table-wrap telemetry-wrap">
+      <table class="data-table telemetry-table">
+        <thead>
+          <tr>
+            <th>Час</th>
+            <th>Транспорт</th>
+            <th>Швидкість</th>
+            <th>Паливо / заряд</th>
+            <th>Координати</th>
+          </tr>
+        </thead>
+        <tbody id="telemetry-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

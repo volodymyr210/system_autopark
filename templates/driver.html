@@ -1,0 +1,117 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+  <section class="panel driver-mobile-tools">
+    <div class="driver-quick-nav">
+      <a class="button ghost quick-link" href="#driver-current-route-panel">Поточний рейс</a>
+      <a class="button ghost quick-link" href="#driver-map-panel">Карта</a>
+      <a class="button ghost quick-link" href="#driver-routes-panel">Маршрути</a>
+    </div>
+  </section>
+
+  <section class="dashboard-grid">
+    <section class="panel">
+      <div class="section-title">
+        <h2>Моя зміна</h2>
+        <span id="driver-live-status" class="status-pill live">Онлайн</span>
+      </div>
+      <div id="driver-summary" class="metrics-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Статус водія</h2>
+      </div>
+      <div id="driver-status-actions" class="action-group"></div>
+      <p id="driver-page-alert" class="page-alert"></p>
+    </section>
+  </section>
+
+  <section class="map-layout driver-layout">
+    <div class="driver-main-column">
+      <div id="driver-map-panel" class="panel map-panel">
+        <div class="section-title">
+          <h2>Маршрут на карті</h2>
+          <span id="driver-map-caption" class="muted">Очікування даних...</span>
+        </div>
+        <div class="driver-map-shell">
+          <div id="driver-map"></div>
+          <div class="driver-map-hud">
+            <button id="driver-overview-btn" class="mini-btn ghost" type="button">Огляд</button>
+            <button id="driver-follow-btn" class="mini-btn ghost" type="button">Слідувати</button>
+            <button id="driver-focus-btn" class="mini-btn ghost" type="button">До авто</button>
+            <button id="driver-route-visibility-btn" class="mini-btn ghost" type="button">Сховати</button>
+            <button id="driver-fullscreen-btn" class="mini-btn ghost" type="button">На весь екран</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="driver-routes-panel" class="panel driver-routes-panel">
+        <div class="section-title">
+          <h2>Мої маршрути</h2>
+          <button id="driver-refresh-btn" class="button ghost" type="button">Оновити</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table driver-routes-table">
+            <thead>
+              <tr>
+                <th>Назва</th>
+                <th>Напрямок</th>
+                <th>Статус</th>
+                <th>Дія</th>
+              </tr>
+            </thead>
+            <tbody id="driver-routes-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-column">
+      <section class="panel">
+        <div class="section-title">
+          <h2>Профіль</h2>
+        </div>
+        <div id="driver-profile-card" class="driver-stack"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Мій транспорт</h2>
+        </div>
+        <div id="driver-vehicle-card" class="driver-stack"></div>
+      </section>
+
+      <section id="driver-current-route-panel" class="panel">
+        <div class="section-title">
+          <h2>Поточний рейс</h2>
+        </div>
+        <div id="driver-current-route" class="driver-stack"></div>
+      </section>
+
+      <section id="driver-emergency-panel" class="panel">
+        <div class="section-title">
+          <h2>Аварійний виклик</h2>
+          <span class="status-pill error">SOS</span>
+        </div>
+        <div class="stacked-form emergency-panel-compact">
+          <div class="driver-emergency-actions">
+            <button id="driver-sos-btn" class="button emergency-button" type="button">SOS</button>
+          </div>
+          <div id="driver-incidents-list" class="scroll-list compact"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Дорожня ситуація</h2>
+        </div>
+        <div id="driver-road-alerts" class="scroll-list compact"></div>
+      </section>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/driver.js', v='20260514-4') }}"></script>
+{% endblock %}
